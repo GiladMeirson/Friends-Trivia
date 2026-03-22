@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRIENDS Trivia - טריוויית חברים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Heebo:wght@300;400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Hidden SVG icon definitions -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <defs>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </symbol>
+      <symbol id="icon-arrow-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </symbol>
+      <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+        <path d="M4 22h16"/>
+        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+      </symbol>
+      <symbol id="icon-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+        <line x1="6" y1="2" x2="6" y2="4"/>
+        <line x1="10" y1="2" x2="10" y2="4"/>
+        <line x1="14" y1="2" x2="14" y2="4"/>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <circle cx="12" cy="12" r="6"/>
+        <circle cx="12" cy="12" r="2"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ==================== SCREEN 1: WELCOME ==================== -->
+  <section id="screen-welcome" class="screen screen--active">
+    <div class="screen-bg"></div>
+
+    <!-- Decorative coffee beans -->
+    <div class="coffee-beans-decor">
+      <div class="coffee-bean coffee-bean--1"></div>
+      <div class="coffee-bean coffee-bean--2"></div>
+      <div class="coffee-bean coffee-bean--3"></div>
+      <div class="coffee-bean coffee-bean--4"></div>
+    </div>
+
+    <div class="welcome-content">
+      <!-- FRIENDS Logo Placeholder -->
+      <div class="logo-placeholder" aria-label="FRIENDS Logo">
+        <!-- 📌 IMAGE PLACEHOLDER: Place your FRIENDS logo here (280x100px recommended)
+             <img src="assets/friends-logo.png" alt="FRIENDS Logo" width="280" height="100"> -->
+        <span class="logo-text">
+          <span class="logo-dot" style="--dot-color: #FF4136">●</span>F
+          <span class="logo-dot" style="--dot-color: #FF851B">●</span>R
+          <span class="logo-dot" style="--dot-color: #FFDC00">●</span>I
+          <span class="logo-dot" style="--dot-color: #2ECC40">●</span>E
+          <span class="logo-dot" style="--dot-color: #0074D9">●</span>N
+          <span class="logo-dot" style="--dot-color: #B10DC9">●</span>D
+          <span class="logo-dot" style="--dot-color: #FF4136">●</span>S
+        </span>
+      </div>
+
+      <!-- Yellow Peephole Frame Placeholder -->
+      <div class="frame-placeholder" aria-label="Monica's Peephole Frame">
+        <!-- 📌 IMAGE PLACEHOLDER: Place Monica's peephole frame image here (200x160px recommended)
+             <img src="assets/peephole-frame.png" alt="Peephole Frame" width="200" height="160"> -->
+        <div class="frame-inner">
+          <svg class="icon-coffee-welcome" width="48" height="48" aria-hidden="true">
+            <use href="#icon-coffee"/>
+          </svg>
+          <div class="steam-container" aria-hidden="true">
+            <div class="steam steam--1"></div>
+            <div class="steam steam--2"></div>
+            <div class="steam steam--3"></div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="welcome-title">הטריוויה האולטימטיבית של חברים!</h1>
+      <p class="welcome-subtitle">כמה טוב אתה באמת מכיר את הסדרה?</p>
+
+      <button class="btn btn--primary btn--start" id="btn-start">
+        בוא נתחיל!
+      </button>
+
+      <button class="btn btn--secondary btn--fun" id="btn-fun-mode">
+        <svg width="20" height="20" aria-hidden="true"><use href="#icon-coffee"/></svg>
+        מצב חופשי
+      </button>
+
+      <button class="btn btn--text" id="btn-leaderboard-link">
+        <svg width="20" height="20" aria-hidden="true"><use href="#icon-trophy"/></svg>
+        טבלת המובילים
+      </button>
+    </div>
+
+    <!-- Couch Placeholder -->
+    <div class="couch-placeholder" aria-hidden="true">
+      <!-- 📌 IMAGE PLACEHOLDER: Place Central Perk couch image here (300x150px recommended)
+           <img src="assets/couch.png" alt="" width="300" height="150"> -->
+      <div class="couch-silhouette"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: SETUP ==================== -->
+  <section id="screen-setup" class="screen">
+    <div class="screen-bg"></div>
+    <div class="card setup-card">
+      <button class="btn btn--icon btn--back" id="btn-back-setup" aria-label="חזור למסך הראשי">
+        <svg width="24" height="24"><use href="#icon-arrow-back"/></svg>
+      </button>
+
+      <h2 class="setup-title">הגדרות משחק</h2>
+
+      <fieldset class="setup-group">
+        <legend>מספר שאלות</legend>
+        <div class="toggle-group" role="radiogroup" aria-label="בחר מספר שאלות" id="session-length">
+          <button role="radio" aria-checked="false" data-value="5" class="toggle-btn" tabindex="0">
+            <span class="toggle-label">קצר</span>
+            <span class="toggle-value">5 שאלות</span>
+          </button>
+          <button role="radio" aria-checked="true" data-value="10" class="toggle-btn toggle-btn--active" tabindex="0">
+            <span class="toggle-label">בינוני</span>
+            <span class="toggle-value">10 שאלות</span>
+          </button>
+          <button role="radio" aria-checked="false" data-value="20" class="toggle-btn" tabindex="0">
+            <span class="toggle-label">ארוך</span>
+            <span class="toggle-value">20 שאלות</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend>רמת קושי</legend>
+        <div class="toggle-group toggle-group--difficulty" role="radiogroup" aria-label="בחר רמת קושי" id="difficulty">
+          <button role="radio" aria-checked="false" data-value="easy" data-timer="30" class="toggle-btn" tabindex="0">
+            <span class="toggle-label">קל</span>
+            <span class="toggle-value">30 שניות</span>
+          </button>
+          <button role="radio" aria-checked="true" data-value="medium" data-timer="20" class="toggle-btn toggle-btn--active" tabindex="0">
+            <span class="toggle-label">בינוני</span>
+            <span class="toggle-value">20 שניות</span>
+          </button>
+          <button role="radio" aria-checked="false" data-value="hard" data-timer="15" class="toggle-btn" tabindex="0">
+            <span class="toggle-label">קשה</span>
+            <span class="toggle-value">15 שניות</span>
+          </button>
+          <button role="radio" aria-checked="false" data-value="ultra-hard" data-timer="10" class="toggle-btn" tabindex="0">
+            <span class="toggle-label">אגדי</span>
+            <span class="toggle-value">10 שניות</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <button class="btn btn--primary btn--full" id="btn-start-game">
+        התחל משחק!
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: GAME ==================== -->
+  <section id="screen-game" class="screen">
+    <div class="screen-bg screen-bg--game"></div>
+
+    <div class="top-bar">
+      <span class="question-counter" id="question-counter">שאלה 1 מתוך 10</span>
+      <span class="score-display" id="score-display">ניקוד: 0</span>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="game-layout">
+      <div class="question-area">
+        <div class="category-badge" id="category-badge">
+          <!-- 📌 IMAGE PLACEHOLDER: Category character icon (40x40px recommended)
+               Each category could show a small character silhouette -->
+          <span class="category-icon" id="category-icon"></span>
+          <span class="category-text" id="category-text"></span>
+        </div>
+
+        <div class="question-card" id="question-card">
+          <div class="timer-container" id="timer-container">
+            <svg class="timer-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="timer-bg-circle" cx="60" cy="60" r="54"/>
+              <circle class="timer-progress-circle" id="timer-progress" cx="60" cy="60" r="54"
+                      stroke-dasharray="339.292"
+                      stroke-dashoffset="0"
+                      transform="rotate(-90 60 60)"/>
+            </svg>
+            <span class="timer-text" id="timer-text" aria-live="polite" role="timer">30</span>
+          </div>
+          <p class="question-text" id="question-text"></p>
+        </div>
+
+        <div class="answers-grid" id="answers-grid" role="group" aria-label="תשובות"></div>
+
+        <div class="explanation-box" id="explanation-box" hidden>
+          <div class="explanation-icon" aria-hidden="true">💡</div>
+          <p class="explanation-text" id="explanation-text"></p>
+        </div>
+
+        <div class="points-float" id="points-float" hidden></div>
+
+      </div>
+    </div>
+
+    <div class="timeout-overlay" id="timeout-overlay" hidden>
+      <span class="timeout-text">נגמר הזמן!</span>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 4: RESULTS ==================== -->
+  <section id="screen-results" class="screen">
+    <div class="screen-bg"></div>
+    <div class="confetti-container" id="confetti" aria-hidden="true"></div>
+
+    <div class="card results-card">
+      <!-- Character Image Placeholder -->
+      <div class="character-placeholder" id="character-image">
+        <!-- 📌 IMAGE PLACEHOLDER: Character portrait based on rank (150x150px recommended)
+             Place 6 different character images:
+             - assets/characters/gunther.png
+             - assets/characters/janice.png
+             - assets/characters/ross.png
+             - assets/characters/chandler.png
+             - assets/characters/joey.png
+             - assets/characters/monica.png -->
+        <span class="character-initial" id="character-initial"></span>
+      </div>
+
+      <h2 class="character-rank" id="character-rank"></h2>
+      <p class="character-subtitle" id="character-subtitle"></p>
+
+      <div class="score-final">
+        <span class="score-label">ניקוד סופי</span>
+        <span class="score-number" id="score-final-number">0</span>
+      </div>
+
+      <div class="stats-row" id="stats-row">
+        <div class="stat-item">
+          <svg class="stat-icon" width="28" height="28"><use href="#icon-target"/></svg>
+          <span class="stat-value" id="stat-accuracy">0%</span>
+          <span class="stat-label">דיוק</span>
+        </div>
+        <div class="stat-item">
+          <svg class="stat-icon" width="28" height="28"><use href="#icon-clock"/></svg>
+          <span class="stat-value" id="stat-avg-time">0s</span>
+          <span class="stat-label">זמן ממוצע</span>
+        </div>
+        <div class="stat-item">
+          <svg class="stat-icon" width="28" height="28"><use href="#icon-check"/></svg>
+          <span class="stat-value" id="stat-correct">0/0</span>
+          <span class="stat-label">תשובות נכונות</span>
+        </div>
+      </div>
+
+      <details class="review-section">
+        <summary class="review-toggle">
+          <span>סקירת שאלות מפורטת</span>
+          <span class="review-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="review-list" id="review-list"></div>
+      </details>
+
+      <div class="results-actions">
+        <button class="btn btn--primary" id="btn-save-score">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-trophy"/></svg>
+          שמור לטבלת המובילים
+        </button>
+        <div class="name-input-container" id="name-input-container" hidden>
+          <label for="player-name" class="sr-only">שם השחקן</label>
+          <input type="text" id="player-name" class="input-name" maxlength="20" placeholder="הכנס את שמך" autocomplete="off">
+          <button class="btn btn--primary btn--sm" id="btn-confirm-save">שמור</button>
+        </div>
+        <button class="btn btn--secondary" id="btn-play-again">שחק שוב</button>
+        <button class="btn btn--text" id="btn-home">מסך ראשי</button>
+      </div>
+
+      <!-- Fountain Background Placeholder -->
+      <div class="fountain-bg" aria-hidden="true">
+        <!-- 📌 IMAGE PLACEHOLDER: The fountain from the FRIENDS intro (full-width x 200px)
+             <img src="assets/fountain.png" alt="" width="100%" height="200"> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 5: LEADERBOARD ==================== -->
+  <section id="screen-leaderboard" class="screen">
+    <div class="screen-bg"></div>
+    <div class="card leaderboard-card">
+      <button class="btn btn--icon btn--back" id="btn-back-leaderboard" aria-label="חזור">
+        <svg width="24" height="24"><use href="#icon-arrow-back"/></svg>
+      </button>
+
+      <!-- Central Perk Logo Placeholder -->
+      <div class="central-perk-logo" aria-label="Central Perk">
+        <!-- 📌 IMAGE PLACEHOLDER: Central Perk coffeehouse logo (120x60px recommended)
+             <img src="assets/central-perk-logo.png" alt="Central Perk" width="120" height="60"> -->
+        <span class="central-perk-text">Central Perk</span>
+      </div>
+
+      <h2 class="leaderboard-title">
+        <svg width="28" height="28" aria-hidden="true"><use href="#icon-trophy"/></svg>
+        טבלת המובילים
+      </h2>
+
+      <div class="leaderboard-table-container" id="leaderboard-table">
+        <!-- Populated by JS -->
+      </div>
+
+      <button class="btn btn--text btn--danger" id="btn-clear-leaderboard">נקה טבלה</button>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 6: FUN MODE - CATEGORIES ==================== -->
+  <section id="screen-fun-categories" class="screen">
+    <div class="screen-bg"></div>
+    <div class="card fun-categories-card">
+      <button class="btn btn--icon btn--back" id="btn-back-fun" aria-label="חזור למסך הראשי">
+        <svg width="24" height="24"><use href="#icon-arrow-back"/></svg>
+      </button>
+
+      <h2 class="fun-title">מצב חופשי</h2>
+      <p class="fun-subtitle">בחר קטגוריה וגלה עובדות מעניינות</p>
+
+      <fieldset class="fun-difficulty-filter">
+        <legend class="sr-only">סנן לפי רמת קושי</legend>
+        <div class="toggle-group toggle-group--compact" role="radiogroup" aria-label="סנן לפי רמת קושי" id="fun-difficulty">
+          <button role="radio" aria-checked="true" data-value="all" class="toggle-btn toggle-btn--sm toggle-btn--active" tabindex="0">
+            <span class="toggle-label">הכל</span>
+          </button>
+          <button role="radio" aria-checked="false" data-value="easy" class="toggle-btn toggle-btn--sm" tabindex="0">
+            <span class="toggle-label">קל</span>
+          </button>
+          <button role="radio" aria-checked="false" data-value="medium" class="toggle-btn toggle-btn--sm" tabindex="0">
+            <span class="toggle-label">בינוני</span>
+          </button>
+          <button role="radio" aria-checked="false" data-value="hard" class="toggle-btn toggle-btn--sm" tabindex="0">
+            <span class="toggle-label">קשה</span>
+          </button>
+          <button role="radio" aria-checked="false" data-value="ultra-hard" class="toggle-btn toggle-btn--sm" tabindex="0">
+            <span class="toggle-label">אגדי</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <div class="category-grid" id="category-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 7: FUN MODE - FLASHCARDS ==================== -->
+  <section id="screen-fun-cards" class="screen">
+    <div class="screen-bg"></div>
+
+    <div class="fun-header">
+      <button class="btn btn--icon" id="btn-back-cards" aria-label="חזור לקטגוריות">
+        <svg width="24" height="24" style="color: var(--cream)"><use href="#icon-arrow-back"/></svg>
+      </button>
+      <div class="fun-header-info">
+        <span class="fun-header-category" id="fun-header-category"></span>
+        <span class="fun-header-count" id="fun-header-count"></span>
+      </div>
+    </div>
+
+    <div class="flashcard-area">
+      <div class="flip-card" id="flip-card" tabindex="0" role="button" aria-label="לחץ להפוך את הכרטיס">
+        <div class="flip-card__inner" id="flip-card-inner">
+          <div class="flip-card__front">
+            <span class="flip-card__counter" id="flip-card-counter"></span>
+            <p class="flip-card__question" id="flip-card-question"></p>
+            <span class="flip-card__hint">לחץ לגלות את התשובה</span>
+          </div>
+          <div class="flip-card__back">
+            <span class="flip-card__answer-label">התשובה</span>
+            <p class="flip-card__answer" id="flip-card-answer"></p>
+            <div class="flip-card__explanation" id="flip-card-explanation"></div>
+            <span class="flip-card__episode" id="flip-card-episode"></span>
+            <span class="flip-card__hint">לחץ לחזור לשאלה</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-nav">
+        <button class="btn btn--icon flashcard-nav__btn" id="btn-prev-card" aria-label="הכרטיס הקודם">
+          <svg width="24" height="24"><use href="#icon-arrow-back"/></svg>
+        </button>
+        <div class="flashcard-dots" id="flashcard-dots"></div>
+        <button class="btn btn--icon flashcard-nav__btn flashcard-nav__btn--next" id="btn-next-card" aria-label="הכרטיס הבא">
+          <svg width="24" height="24"><use href="#icon-arrow-back"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmation Dialog -->
+  <div class="dialog-overlay" id="dialog-overlay" hidden>
+    <div class="dialog" role="alertdialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+      <h3 id="dialog-title">אישור</h3>
+      <p id="dialog-desc">האם אתה בטוח שברצונך לנקות את טבלת המובילים?</p>
+      <div class="dialog-actions">
+        <button class="btn btn--secondary" id="dialog-cancel">ביטול</button>
+        <button class="btn btn--primary btn--danger" id="dialog-confirm">נקה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (dependency order) -->
+  <script src="data/questions.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

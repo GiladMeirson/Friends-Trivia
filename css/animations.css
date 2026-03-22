@@ -1,0 +1,507 @@
+/* ============================================
+   FRIENDS TRIVIA GAME - Animations
+   ============================================ */
+
+/* === Keyframes === */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(5px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 118, 59, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(212, 118, 59, 0);
+  }
+}
+
+@keyframes pulseTimer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(1);
+  }
+  15% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(-15px) scaleX(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scaleX(0.8);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--rotate, 0deg)); }
+  50% { transform: translateY(-6px) rotate(var(--rotate, 0deg)); }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(var(--rotation, 720deg)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pointsFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(1.2);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes timeoutFlash {
+  0% { opacity: 0; transform: scale(0.5); }
+  30% { opacity: 1; transform: scale(1.1); }
+  60% { transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes timeoutFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes scoreCountPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(212, 160, 23, 0.3); }
+  50% { box-shadow: 0 0 24px rgba(212, 160, 23, 0.6); }
+}
+
+@keyframes borderShimmer {
+  0% { border-color: var(--gold); }
+  50% { border-color: var(--gold-light); }
+  100% { border-color: var(--gold); }
+}
+
+/* === Animation Utility Classes === */
+
+.anim-fade-in {
+  animation: fadeIn 300ms ease-out forwards;
+}
+
+.anim-fade-out {
+  animation: fadeOut 200ms ease-in forwards;
+}
+
+.anim-slide-up {
+  animation: slideUp 350ms ease-out forwards;
+}
+
+.anim-slide-down {
+  animation: slideDown 300ms ease-out forwards;
+}
+
+.anim-slide-from-right {
+  animation: slideFromRight 300ms ease-out forwards;
+}
+
+.anim-scale-in {
+  animation: scaleIn 350ms ease-out forwards;
+}
+
+.anim-bounce-in {
+  animation: bounceIn 500ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.anim-shake {
+  animation: shake 400ms ease forwards;
+}
+
+.anim-card-entrance {
+  animation: cardEntrance 400ms ease-out forwards;
+}
+
+/* === Screen Transitions === */
+
+.screen--entering {
+  animation: fadeIn 350ms ease-out forwards;
+}
+
+.screen--exiting {
+  animation: fadeOut 220ms ease-in forwards;
+}
+
+/* === Welcome Screen Animations === */
+
+.screen--active#screen-welcome .logo-placeholder {
+  animation: fadeIn 500ms ease-out forwards;
+}
+
+.screen--active#screen-welcome .frame-placeholder {
+  animation: scaleIn 500ms ease-out 200ms both;
+}
+
+.screen--active#screen-welcome .welcome-title {
+  animation: slideUp 400ms ease-out 350ms both;
+}
+
+.screen--active#screen-welcome .welcome-subtitle {
+  animation: slideUp 400ms ease-out 450ms both;
+}
+
+.screen--active#screen-welcome .btn--start {
+  animation: slideUp 400ms ease-out 550ms both;
+}
+
+.screen--active#screen-welcome #btn-leaderboard-link {
+  animation: fadeIn 400ms ease-out 700ms both;
+}
+
+/* Steam animation */
+.steam--1 {
+  animation: steam 3s ease-in-out 0s infinite;
+}
+
+.steam--2 {
+  animation: steam 3s ease-in-out 1s infinite;
+}
+
+.steam--3 {
+  animation: steam 3s ease-in-out 2s infinite;
+}
+
+/* Button pulse */
+.btn--start {
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.screen--active#screen-welcome .btn--start {
+  animation:
+    slideUp 400ms ease-out 550ms both,
+    pulse 2.5s ease-in-out 1.5s infinite;
+}
+
+/* Coffee bean floating */
+.coffee-bean {
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+.coffee-bean--1 { --rotate: 25deg; animation-delay: 0s; }
+.coffee-bean--2 { --rotate: -15deg; animation-delay: 1s; }
+.coffee-bean--3 { --rotate: 45deg; animation-delay: 2s; }
+.coffee-bean--4 { --rotate: -30deg; animation-delay: 0.5s; }
+
+/* === Setup Screen Animations === */
+
+.screen--active#screen-setup .setup-card {
+  animation: cardEntrance 400ms ease-out forwards;
+}
+
+/* === Game Screen Animations === */
+
+/* Answer card stagger entrance */
+.answer-card {
+  opacity: 0;
+}
+
+.answer-card.anim-stagger-in {
+  animation: slideFromRight 300ms ease-out forwards;
+}
+
+/* Timer pulse when critical */
+.timer--critical .timer-text {
+  animation: pulseTimer 600ms ease-in-out infinite;
+}
+
+.timer--critical .timer-progress-circle {
+  filter: drop-shadow(0 0 6px rgba(229, 57, 53, 0.5));
+}
+
+/* Points floating animation */
+.points-float--animate {
+  animation: pointsFloat 900ms ease-out forwards;
+}
+
+/* Timeout overlay animation */
+.timeout-overlay--show {
+  animation: timeoutFlash 500ms ease-out forwards;
+}
+
+.timeout-overlay--hide {
+  animation: timeoutFadeOut 300ms ease-in forwards;
+}
+
+/* Question card entrance */
+.question-card--enter {
+  animation: slideUp 300ms ease-out forwards;
+}
+
+/* Category badge entrance */
+.category-badge--enter {
+  animation: fadeIn 250ms ease-out forwards;
+}
+
+/* Explanation box entrance */
+.explanation-box--enter {
+  animation: slideUp 350ms ease-out forwards;
+}
+
+/* Next button entrance */
+.btn--next--enter {
+  animation: fadeIn 250ms ease-out 200ms both;
+}
+
+/* === Results Screen Animations === */
+
+.screen--active#screen-results .results-card {
+  animation: cardEntrance 500ms ease-out forwards;
+}
+
+.screen--active#screen-results .character-placeholder {
+  animation: bounceIn 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms both;
+}
+
+.screen--active#screen-results .character-rank {
+  animation: slideUp 400ms ease-out 400ms both;
+}
+
+.screen--active#screen-results .character-subtitle {
+  animation: fadeIn 300ms ease-out 550ms both;
+}
+
+.screen--active#screen-results .score-final {
+  animation: slideUp 400ms ease-out 600ms both;
+}
+
+/* Stats row stagger */
+.stat-item {
+  opacity: 0;
+}
+
+.stat-item.anim-stagger-in {
+  animation: slideUp 350ms ease-out forwards;
+}
+
+/* Score count animation pulse */
+.score-number--counting {
+  animation: scoreCountPulse 200ms ease-in-out;
+}
+
+/* === Leaderboard Screen Animations === */
+
+.screen--active#screen-leaderboard .leaderboard-card {
+  animation: cardEntrance 400ms ease-out forwards;
+}
+
+/* Leaderboard row stagger */
+.leaderboard-table tr {
+  opacity: 0;
+}
+
+.leaderboard-table tr.anim-stagger-in {
+  animation: slideFromRight 300ms ease-out forwards;
+}
+
+/* Leaderboard top 3 shimmer */
+.leaderboard-rank--1,
+.leaderboard-rank--2,
+.leaderboard-rank--3 {
+  animation: glowPulse 3s ease-in-out infinite;
+  border-radius: var(--radius-full);
+}
+
+/* === Confetti Pieces === */
+.confetti-piece {
+  animation: confettiFall var(--duration, 2.5s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay, 0s) forwards;
+  background: var(--color, var(--orange-accent));
+  left: var(--x, 50%);
+  transform-origin: center;
+}
+
+/* === Dialog Animations === */
+.dialog-overlay:not([hidden]) {
+  animation: fadeIn 200ms ease-out forwards;
+}
+
+.dialog-overlay:not([hidden]) .dialog {
+  animation: scaleIn 300ms ease-out forwards;
+}
+
+/* === Fun Mode Animations === */
+
+/* Category card stagger entrance */
+.category-card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+.category-card.anim-card-enter {
+  animation: cardEntrance 400ms ease-out forwards;
+}
+
+/* Flip card entrance */
+.flip-card {
+  opacity: 0;
+}
+
+.flip-card.anim-flip-enter {
+  animation: scaleIn 400ms ease-out forwards;
+}
+
+/* Flashcard nav dot pulse */
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.flashcard-dot--active {
+  animation: dotPulse 400ms ease-out;
+}
+
+/* === Transition Helpers === */
+
+.transition-all {
+  transition: all var(--transition-base);
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .steam,
+  .coffee-bean,
+  .confetti-piece {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .btn--start {
+    animation: none !important;
+    box-shadow: var(--shadow-glow-orange);
+  }
+
+  .answer-card,
+  .stat-item,
+  .leaderboard-table tr {
+    opacity: 1 !important;
+  }
+}
